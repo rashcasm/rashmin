@@ -1,31 +1,56 @@
 import { notes } from "../data";
 
-export default function Notes() {
+const byline = (n) => (
+  <p className="meta">
+    <time dateTime={n.date}>{n.date}</time>
+    {n.author && <> · by {n.author}</>}
+  </p>
+);
+
+// /notes: every note's title, date, and opening paragraph, linking to its own page.
+// Each article keeps its old id, so links like /notes#some-note still land on it.
+export function NotesIndex() {
   return (
     <div className="notes">
       <p className="meta">
-        Things I believe right now, dated so I can be held to them.
+        Things I believe right now, dated so I can be held to them. Pieces by
+        other people say so.
       </p>
-
-      <ul className="note-index">
-        {notes.map((n) => (
-          <li key={n.id}>
-            <a href={`#${n.id}`}>{n.title}</a>
-          </li>
-        ))}
-      </ul>
 
       {notes.map((n) => (
         <article key={n.id} id={n.id} className="note">
-          <h3>{n.title}</h3>
-          <p className="meta">
-            <time dateTime={n.date}>{n.date}</time>
-          </p>
-          {n.body.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
+          <h3>
+            <a href={`/notes/${n.id}`}>{n.title}</a>
+          </h3>
+          {byline(n)}
+          <p>{n.body[0]}</p>
+          {n.body.length > 1 && (
+            <p>
+              <a href={`/notes/${n.id}`} className="more">
+                read the whole note →
+              </a>
+            </p>
+          )}
         </article>
       ))}
     </div>
+  );
+}
+
+// /notes/<id>: one note on its own page, so search engines and AI answers can cite it
+export function Note({ id }) {
+  const n = notes.find((x) => x.id === id);
+  if (!n) return <p>No note here. <a href="/notes">See all notes</a>.</p>;
+  return (
+    <article className="notes note">
+      <p className="meta">
+        <a href="/notes">← all notes</a>
+      </p>
+      <h3 className="note-title">{n.title}</h3>
+      {byline(n)}
+      {n.body.map((p) => (
+        <p key={p}>{p}</p>
+      ))}
+    </article>
   );
 }

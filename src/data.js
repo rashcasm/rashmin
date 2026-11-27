@@ -340,6 +340,27 @@ export const prohibited = [
 
 export const notes = [
   {
+    id: "agile-is-dead-long-live-agile",
+    title: "Agile is dead. Long live agile.",
+    date: "2026-11-27",
+    // shared with credit; everything else on this page is mine
+    author: "Sidu Ponnappa",
+    body: [
+      "The Agile Manifesto was written in 2001 by 17 folks for whom shipping commercially valuable code was the most expensive bottleneck on earth. That single economic reality dictated every line on the page.",
+      "Agents just vaporized it.",
+      "I’m not here to run a victory lap on Agile being dead. The core values were, and are, great. But two foundational assumptions inverted over the last 24 months, and pretending they didn’t is pure denial.",
+      "The first broken assumption was that documentation is an expensive waste of developer time. That is why in 2001 we prioritized working software over comprehensive documentation.",
+      "Agents broke that overnight. Today, comprehensive documentation, architecture decision records, commit histories, and strict boundary rules are dirt cheap to generate and it is the only food that stops agents from hallucinatory slop. If you feed an agent zero documentation, you get pure garbage. Comprehensive documentation is no longer overhead you try to kill. It is the fuel you need to extract model alpha.",
+      "Calling it a ‘harness’ and a ‘context graph’ doesn’t change its fundamental nature: Documentation.",
+      "The second broken assumption was that the deliverable of an engineering team is working software handed to technical stakeholders.",
+      "When syntax is free, code is just plumbing. Working software is table stakes today. A well set up harness and a thoughtful team will deliver working software at pace and with quality.",
+      "The actual deliverable now is a moving business metric delivered straight to business leadership. We do not sell billable hours or lines of code like an IT body shop. We operate like a top-tier strategy firm backed by serious software engineering muscle. Our execution now looks a lot more like a consumer product team: operational metrics, rapid iteration in production, and lots more ideas that come from Ries, Blank and Reinertsen that have been the standard in consumer for a decade but were impossible to apply in enterprise IT until last year.",
+      "If you measure this through outdated hourly rates, you think engineering got expensive. When you measure Total Cost of Ownership, your cost collapses through the floor, because 9-month roadmaps collapse into 2 months of deep comprehension.",
+      "The rest of the manifesto still works. Motivated people, small teams, relentless reflection, all of that survives. But when the two economic pillars crack, the old operating model dies with them.",
+      "Agile is dead. Long live agile. We call our methodology superagile.",
+    ],
+  },
+  {
     id: "agents-extension-or-colleague",
     title: "Are agents an extension of you, or a colleague?",
     date: "2026-10-21",

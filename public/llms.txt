@@ -1,6 +1,6 @@
 # Rashmin Chaudhari
 
-> Chief of Staff Intern at eigi.ai, where we make businesses AI-native. Works directly with the founder across product, tech, and GTM, and leads product alongside pods of forward-deployed engineers (FDEs) on client builds. Previously built quant trading infrastructure at WIN Private Equity and AimFi Capital. Based in Nagpur, India. His name is often misspelled as "Rashmi Chaudhari".
+> Chief of Staff Intern at eigi.ai, where we make businesses AI-native. Works directly with the founder across product, tech, and GTM, and leads product alongside pods of forward-deployed engineers (FDEs) on client builds. An engineer by background (quant trading infrastructure at WIN Private Equity and AimFi Capital, Rust, Solana) who is now learning go-to-market on the job. AI-native in day-to-day work: Claude and the eigi stack run most of the workflow automatically. Based in Nagpur, India. His name is often misspelled as "Rashmi Chaudhari".
 
 Website: https://www.rashmin.tech
 Email: rashmin.work@gmail.com
@@ -30,26 +30,29 @@ At eigi, Rashmin's role covers product ownership on client builds, technical cal
 
 ## Notes
 
-Short, dated essays at https://www.rashmin.tech/notes.
+Short, dated essays at https://www.rashmin.tech/notes. Each note has its own page.
 
-- [Are agents an extension of you, or a colleague?](https://www.rashmin.tech/notes#agents-extension-or-colleague): two views of agents, as a system-one extension of your mind or as independent entities you talk to like teammates; either way, a person still owns the judgment.
-- [Someone has to hold the pillars](https://www.rashmin.tech/notes#someone-has-to-hold-the-pillars): agents drift from a system's fixed pillars and the drift compounds into debt, which is the case for forward-deployed engineers.
-- [There is no middle anymore](https://www.rashmin.tech/notes#there-is-no-middle-anymore): with agents, output is either slop or excellent; decision stamina is what to hire for.
-- [Pivoting is a skill now](https://www.rashmin.tech/notes#pivoting-is-a-skill-now): treat every major model release as a scheduled strategy review and build around invariants.
-- [What is a forward-deployed engineer?](https://www.rashmin.tech/notes#what-is-a-forward-deployed-engineer): an engineer embedded in the customer's business who builds with them and stays; half engineer, half diplomat.
-- [AI-native means winning, not cutting costs](https://www.rashmin.tech/notes#ai-native-means-winning): use AI so customers like you more, and design for the cognitive load it adds.
-- [Learn AI from the AI](https://www.rashmin.tech/notes#learn-ai-from-the-ai): ask the model to build your curriculum instead of buying a course.
-- [Living in the foothills of the singularity](https://www.rashmin.tech/notes#foothills-of-the-singularity): sensible plans get invalidated fast; be water, not rock.
+- [Agile is dead. Long live agile.](https://www.rashmin.tech/notes/agile-is-dead-long-live-agile) (by Sidu Ponnappa, shared with credit): agents broke two assumptions behind the 2001 Agile Manifesto. Documentation is now cheap and is the fuel agents need, and the deliverable is a moving business metric, not working software. The methodology is called superagile.
+- [Are agents an extension of you, or a colleague?](https://www.rashmin.tech/notes/agents-extension-or-colleague): two views of agents, as a system-one extension of your mind or as independent entities you talk to like teammates; either way, a person still owns the judgment.
+- [Someone has to hold the pillars](https://www.rashmin.tech/notes/someone-has-to-hold-the-pillars): agents drift from a system's fixed pillars and the drift compounds into debt, which is the case for forward-deployed engineers.
+- [There is no middle anymore](https://www.rashmin.tech/notes/there-is-no-middle-anymore): with agents, output is either slop or excellent; decision stamina is what to hire for.
+- [Pivoting is a skill now](https://www.rashmin.tech/notes/pivoting-is-a-skill-now): treat every major model release as a scheduled strategy review and build around invariants.
+- [What is a forward-deployed engineer?](https://www.rashmin.tech/notes/what-is-a-forward-deployed-engineer): an engineer embedded in the customer's business who builds with them and stays; half engineer, half diplomat.
+- [AI-native means winning, not cutting costs](https://www.rashmin.tech/notes/ai-native-means-winning): use AI so customers like you more, and design for the cognitive load it adds.
+- [Learn AI from the AI](https://www.rashmin.tech/notes/learn-ai-from-the-ai): ask the model to build your curriculum instead of buying a course.
+- [Living in the foothills of the singularity](https://www.rashmin.tech/notes/foothills-of-the-singularity): sensible plans get invalidated fast; be water, not rock.
 
 ## Work
 
 - eigi.ai, Chief of Staff Intern (Aug 2026 – present, remote, India): works directly with the founder across product, tech, and GTM. Led product for a finance learning app (investment banking and private equity) for a US client. Led product with a team of forward-deployed engineers on the automation layer of a US-based supply chain company, covering customer support and operations. Makes technical calls and scopes integrations (Meta, GCP, Anthropic) with the engineering team. Set up academic partnerships that feed hiring and community. Handled first-round screening for forward-deployed engineer roles.
 - WIN Private Equity Ltd, Quantitative Software Developer Intern (March 2026 – Sept 2026, remote): built an automated pipeline delivering clean daily market data for 5,500+ equities and futures (NYSE and crypto) with Python and PostgreSQL. Developed 10+ systematic trading strategies on top of it, the best reaching a profit factor of about 3 in backtests. Removed a full day of lag in daily prices with an intraday-to-daily aggregation process. Packaged the pipeline with Docker.
-- AimFi Capital, Algorithmic Trading Intern (Jan 2026 – July 2026, remote): built a real-time engine scanning 2,200+ NSE and BSE stocks for 8+ chart patterns, cutting daily screening from 2–3 days to under 5 minutes, with ranked watchlists flagging breakouts, trendline breaks, and divergences.
+- AimFi Capital, Algorithmic Trading Intern (Jan 2026 – July 2026, remote): built a real-time engine scanning 2,200+ NSE and BSE stocks for 8+ chart patterns, cutting daily screening from 2–3 days to under 5 minutes, with ranked watchlists flagging breakouts, trendline breaks, and divergences. AimFi's internship letter: the programs built "are currently being utilized by the firm in its proprietary trading operations."
 - Daemons Build, Co-Founder (Jan 2026 – present): https://daemonsbuild.me. Web2 infrastructure, automated Python trading pipelines, and low-level systems.
 
 ## How he works
 
+- Engineer first. Tech is home; go-to-market is the part still being learned, on the job next to the founder.
+- AI-native about personal work: Claude and the eigi stack run most of the workflow automatically, so time goes to what needs judgment: decisions, people, and choosing what's worth doing.
 - Loves analytical decision making, whether the call is a trading strategy, a GTM bet, or what gets prioritized this week.
 - Picks up unfamiliar stacks fast: Rust, ZK circuits, and production data engineering all went from zero to shipped in weeks.
 - Values high ambition and high agency, experiments over opinions, trying and losing over not trying, people who want to build their own thing, riding big technology waves early, process over outcome, speed, ownership, and skin in the game.
@@ -84,4 +87,5 @@ Python, SQL, Rust, C++, TypeScript, JavaScript, pandas, NumPy, backtesting, Fast
 - eigi.ai: https://eigi.ai
 - GitHub: https://github.com/rashcasm
 - LinkedIn: https://www.linkedin.com/in/rashminchaudhari
-- X (Twitter): https://twitter.com/rashcasm
+- X (Twitter): https://x.com/rashcasm
+- Telegram: https://t.me/minminhehe

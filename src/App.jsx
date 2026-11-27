@@ -4,7 +4,7 @@ import Entry from "./components/Entry";
 import CopyAddress from "./components/CopyAddress";
 import StatusBar from "./components/StatusBar";
 import Terms from "./components/Terms";
-import Notes from "./components/Notes";
+import { NotesIndex, Note } from "./components/Notes";
 import {
   experiences,
   projects,
@@ -47,7 +47,8 @@ const onHashChange = (cb) => {
 const noop = () => () => {};
 const useHydrated = () => useSyncExternalStore(noop, () => true, () => false);
 
-// page is "home" (the tabs) or "notes" (/notes); set by main.jsx and the prerenderer
+// page is "home" (the tabs), "notes" (/notes), or "notes/<id>" (one note);
+// set by main.jsx and the prerenderer
 function App({ page = "home" }) {
   // the prerendered HTML is built with "about"; the real hash takes over after hydration
   const tab = useSyncExternalStore(onHashChange, readTab, () => "about");
@@ -105,7 +106,7 @@ function App({ page = "home" }) {
         <div className="tabs-row">
           {[
             ...tabs.map(([id]) => [id, page === "home" ? `#${id}` : `/#${id}`, page === "home" && tab === id]),
-            ["notes", "/notes", page === "notes"],
+            ["notes", "/notes", page.startsWith("notes")],
           ].map(([id, href, current]) => (
             <span key={id} className="tab">
               <a href={href} aria-current={current ? "page" : undefined}>
@@ -116,10 +117,10 @@ function App({ page = "home" }) {
         </div>
       </nav>
 
-      {page === "notes" ? (
+      {page.startsWith("notes") ? (
         <main>
           <Section n={tabs.length + 1} title="notes">
-            <Notes />
+            {page === "notes" ? <NotesIndex /> : <Note id={page.slice("notes/".length)} />}
           </Section>
         </main>
       ) : (

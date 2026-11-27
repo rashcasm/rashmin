@@ -4,7 +4,9 @@ import './index.css'
 import App from './App.jsx'
 
 const root = document.getElementById('root')
-const page = location.pathname.replace(/\/$/, '') === '/notes' ? 'notes' : 'home'
+// "/notes" -> "notes", "/notes/some-id" -> "notes/some-id", anything else -> "home"
+const path = location.pathname.replace(/\/$/, '').replace(/^\//, '')
+const page = path === 'notes' || path.startsWith('notes/') ? path : 'home'
 const app = (
   <StrictMode>
     <App page={page} />
