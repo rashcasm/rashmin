@@ -32,6 +32,12 @@ export const experiences = [
     company: "AimFi Capital",
     duration: "Jan 2026 – July 2026",
     location: "Remote (India)",
+    quote: "…successfully built multiple programs that are currently being utilized by the firm in its proprietary trading operations.",
+    letter: [
+      "During his internship, Rashmin demonstrated strong analytical and programming skills while working on financial market automation and algorithmic trading projects. He gained practical experience in developing solutions for financial markets and successfully built multiple programs that are currently being utilized by the firm in its proprietary trading operations.",
+      "Throughout the internship, he displayed willingness to learn, problem-solving ability toward his responsibilities. His contributions have added value to our trading and research initiatives.",
+      "We appreciate Rashmin’s contributions and wish him continued success in his future academic and professional endeavors.",
+    ],
     details: [
       "Cut daily stock screening from 2–3 days of manual chart-checking to under 5 minutes, by building a real-time engine that scans 2,200+ NSE & BSE stocks for 8+ technical chart patterns in Python.",
       "Gave traders a ready-to-act shortlist every day by delivering ranked watchlists that automatically flag breakouts, trendline breaks, and bullish & bearish divergences.",
@@ -48,6 +54,7 @@ export const experiences = [
     ],
   },
 ];
+
 export const skillsCategories = [
   {
     title: "Languages",
@@ -275,7 +282,7 @@ export const links = [
   { label: "github", text: "rashcasm", href: "https://github.com/rashcasm" },
   { label: "linkedin", text: "rashminchaudhari", href: "https://www.linkedin.com/in/rashminchaudhari" },
   { label: "twitter", text: "@rashcasm", href: "https://twitter.com/rashcasm" },
-  { label: "telegram", text: "@rashminc", href: "https://t.me/rashminc" },
+  { label: "telegram", text: "@minminhehe", href: "https://t.me/minminhehe" },
 ];
 
 export const solanaAddress = "GsJYonU5Kz4MJBHZ5UFx9oyStBpXXswnZcFUorktj2yZ";

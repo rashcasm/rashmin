@@ -1,5 +1,7 @@
 /* =========================================================
    Plain old homepage. System fonts, link blue, one highlighter.
+   Mobile-first: base rules are for a phone; the two min-width
+   queries at the bottom widen things for tablets and desktops.
    ========================================================= */
 
 :root {
@@ -10,8 +12,13 @@
   --visited: #551a8b;
   --hi: #fff27a;
   --red: #d40000;
+  /* the two-tone, sunken look of a default <hr> */
+  --rule-dark: #9d9d96;
+  --rule-light: #fff;
   --serif: Georgia, "Times New Roman", Times, serif;
   --mono: ui-monospace, Menlo, Consolas, "Courier New", monospace;
+  /* a few percent of warm noise, so the page reads as paper instead of a hex code */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 .14 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 * {
@@ -24,10 +31,22 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--grain), var(--paper);
   color: var(--ink);
-  font: 18px/1.6 var(--serif);
+  font: 16px/1.6 var(--serif);
   overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+.hook {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
 }
 
 ::selection {
@@ -61,9 +80,18 @@ summary:focus-visible {
 }
 
 mark {
-  background: var(--hi);
+  margin: 0 -0.2em;
+  padding: 0.05em 0.3em;
+  border-radius: 0.8em 0.25em;
   color: inherit;
-  padding: 0 2px;
+  background: linear-gradient(
+    to right,
+    rgb(255 242 122 / 0.2),
+    rgb(255 242 122 / 0.9) 4%,
+    rgb(255 242 122 / 0.5)
+  );
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 code {
@@ -79,8 +107,9 @@ code {
   display: flex;
   gap: 1.5rem;
   padding: 6px 0;
-  background: var(--paper);
-  border-bottom: 1px solid var(--ink);
+  background: var(--grain), var(--paper);
+  border-bottom: 1px solid var(--rule-dark);
+  box-shadow: 0 1px 0 var(--rule-light);
   font: 12px/1.6 var(--mono);
   color: var(--muted);
 }
@@ -96,11 +125,11 @@ code {
 
 /* ---------- masthead ---------- */
 .masthead {
-  margin: 2.5rem 0 1.5rem;
+  margin: 1.75rem 0 0;
 }
 
 h1 {
-  font-size: clamp(2.25rem, 8vw, 3.25rem);
+  font-size: clamp(2rem, 8vw, 2.75rem);
   line-height: 1;
   letter-spacing: -0.02em;
   margin: 0 0 0.75rem;
@@ -111,27 +140,139 @@ h1 {
   margin: 0 0 1.5rem;
 }
 
-/* ---------- tabs ---------- */
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin: 0 0 2.5rem;
-  padding-bottom: 8px;
-  border-bottom: 3px double var(--ink);
-  font: 15px/1.4 var(--mono);
+/* ---------- the pitch ---------- */
+.hook {
+  font-size: clamp(1.4rem, 6vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 1.5rem 0 0.75rem;
 }
 
+/* a red pen stroke that draws itself once, then never moves again */
+.scribble {
+  position: relative;
+  white-space: nowrap;
+}
+
+.scribble svg {
+  position: absolute;
+  left: -3%;
+  bottom: -0.36em;
+  width: 106%;
+  height: 0.48em;
+  overflow: visible;
+}
+
+.scribble path {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ink 1.1s 0.4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes ink {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scribble path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+.pitch {
+  margin: 0;
+}
+
+/* AimFi's letter, quoted under its work entry */
+.quote {
+  position: relative;
+  margin: 1rem 0 0;
+  padding-left: 1rem;
+  border-left: 3px double var(--ink);
+}
+
+.quote blockquote {
+  margin: 0;
+  font-style: italic;
+}
+
+.quote p {
+  margin: 0 0 0.4rem;
+}
+
+.quote figcaption {
+  font: 13px/1.5 var(--mono);
+  color: var(--muted);
+}
+
+.letter {
+  margin: 0.5rem 0 0;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  border: 1px solid var(--ink);
+  font-size: 0.95em;
+  font-style: italic;
+}
+
+.letter p:last-child {
+  margin-bottom: 0;
+}
+
+
+
+/* ---------- tabs ---------- */
+.tabs {
+  overflow: hidden; /* clips the pipe that would start each wrapped line */
+  margin: 0 0 2rem;
+  padding: 1rem 0 6px;
+  border-bottom: 1px solid var(--rule-dark);
+  box-shadow: 0 1px 0 var(--rule-light);
+  font: 14px/1.4 var(--mono);
+}
+
+/* thumb-sized targets on a phone */
 .tabs a,
 .tabs a:visited {
-  padding: 6px 8px;
+  padding: 10px 4px;
   color: var(--link);
 }
 
+.tabs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-left: -1.25em;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+}
+
+.tab::before {
+  content: "|" / "";
+  width: 1.25em;
+  text-align: center;
+  color: var(--rule-dark);
+}
+
 .tabs a[aria-current="page"] {
-  background: var(--ink);
-  color: var(--paper);
+  color: var(--ink);
+  font-weight: bold;
   text-decoration: none;
+}
+
+.tabs a[aria-current="page"]::before {
+  content: "» ";
+  color: var(--red);
 }
 
 
@@ -143,12 +284,8 @@ h1 {
   margin: 0 0 1.25rem;
 }
 
-/* numbers hang in the left margin on wide screens */
 .section h2 .num {
-  position: absolute;
-  right: 100%;
-  top: 0.35em;
-  margin-right: 0.9rem;
+  margin-right: 0.5rem;
   font: 14px var(--mono);
   color: var(--red);
 }
@@ -158,7 +295,7 @@ h1 {
 }
 
 .aside {
-  font-style: italic;
+  font: 13px/1.5 var(--mono);
   color: var(--muted);
 }
 
@@ -250,18 +387,51 @@ details[open] summary::before {
 
 .stack > div {
   display: grid;
-  grid-template-columns: 11rem 1fr;
-  gap: 1rem;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.75rem;
 }
 
 .stack dt {
-  font: 13px/2.1 var(--mono);
+  font: 13px/1.6 var(--mono);
   color: var(--muted);
 }
 
 .stack dd {
   margin: 0;
+}
+
+/* stack: a border="1" table, the way spec sheets looked in 1999 */
+.specs {
+  width: 100%;
+  margin: 0 0 1.5rem;
+  border: 1px outset #c8c8c0;
+  border-spacing: 2px;
+  background: #fff;
+}
+
+.specs th,
+.specs td {
+  padding: 6px 8px;
+  border: 1px inset #c8c8c0;
+  vertical-align: top;
+  text-align: left;
+}
+
+.specs th {
+  width: 36%;
+  font: bold 12px/1.6 var(--mono);
+  background: #e4e4e4;
+}
+
+/* contact: a plain fieldset, legend and all */
+.box {
+  margin: 0 0 1.5rem;
+  padding: 0.5rem 1rem 0.25rem;
+  border: 2px groove #e2e2da;
+}
+
+.box legend {
+  padding: 0 6px;
+  font: bold 13px var(--mono);
 }
 
 /* ---------- wins + talks ---------- */
@@ -315,7 +485,8 @@ details[open] summary::before {
 footer {
   margin-top: 3rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--rule-dark);
+  box-shadow: inset 0 1px 0 var(--rule-light);
   font: 12px/1.6 var(--mono);
   color: var(--muted);
 }
@@ -324,40 +495,74 @@ footer p {
   margin: 0 0 0.5rem;
 }
 
-/* ---------- small screens ---------- */
-@media (max-width: 800px) {
-  .section h2 .num {
-    position: static;
-    margin-right: 0.5rem;
-  }
+/* a hit counter that only ever counts you */
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
-@media (max-width: 520px) {
+.odometer {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.odometer span {
+  width: 1.5em;
+  padding: 2px 0;
+  border-radius: 2px;
+  background: #111;
+  color: #7dff6b;
+  font: bold 12px/1.2 var(--mono);
+  text-align: center;
+}
+
+/* ---------- wider screens ---------- */
+@media (min-width: 521px) {
   body {
     font-size: 17px;
   }
 
   .masthead {
-    margin: 1.75rem 0 0.75rem;
+    margin-top: 2.5rem;
   }
 
-  .tabs {
-    font-size: 14px;
+  .hook {
+    margin-top: 2rem;
   }
 
   .tabs a {
-    padding: 8px 9px;
+    padding: 6px 4px;
   }
 
-
   .stack > div {
-    grid-template-columns: 1fr;
-    gap: 0;
-    margin-bottom: 0.75rem;
+    grid-template-columns: 11rem 1fr;
+    gap: 1rem;
+    margin-bottom: 0.4rem;
   }
 
   .stack dt {
-    line-height: 1.6;
+    line-height: 2.1;
+  }
+}
+
+/* enough left margin for numbers and the quote mark to hang in */
+@media (min-width: 801px) {
+  .section h2 .num {
+    position: absolute;
+    right: 100%;
+    top: 0.35em;
+    margin-right: 0.9rem;
+  }
+
+  .quote::before {
+    content: "“";
+    position: absolute;
+    right: 100%;
+    top: -0.3rem;
+    margin-right: 0.6rem;
+    font: 3rem/1 var(--serif);
+    color: var(--red);
   }
 }
 

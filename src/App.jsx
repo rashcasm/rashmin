@@ -69,21 +69,39 @@ function App({ page = "home" }) {
         <p className="tagline">
           chief of staff / quant infra / ai
         </p>
+
+        <p className="hook">
+          Founders hand{"\u00a0"}me the{"\u00a0"}
+          <span className="scribble">
+            messy part
+            <svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M3 6.5C48 3 118 8.5 197 4M14 11.5C66 8.5 128 12 186 9.5" pathLength="1" />
+            </svg>
+          </span>
+          .
+        </p>
+        <p className="pitch">
+          Chief of staff intern at eigi.ai. I’ve been deep in tech so far, from
+          trading systems to Rust and Solana, and now I’m learning GTM on the
+          job next to the founder. Got a messy part?{" "}
+          <a href="mailto:rashmin.work@gmail.com">Email me</a>.
+        </p>
       </header>
 
+      {/* 1998-style menu: links separated by pipes, current one in bold */}
       <nav className="tabs" aria-label="Sections">
-        {tabs.map(([id]) => (
-          <a
-            key={id}
-            href={page === "home" ? `#${id}` : `/#${id}`}
-            aria-current={page === "home" && tab === id ? "page" : undefined}
-          >
-            {id}
-          </a>
-        ))}
-        <a href="/notes" aria-current={page === "notes" ? "page" : undefined}>
-          notes
-        </a>
+        <div className="tabs-row">
+          {[
+            ...tabs.map(([id]) => [id, page === "home" ? `#${id}` : `/#${id}`, page === "home" && tab === id]),
+            ["notes", "/notes", page === "notes"],
+          ].map(([id, href, current]) => (
+            <span key={id} className="tab">
+              <a href={href} aria-current={current ? "page" : undefined}>
+                {id}
+              </a>
+            </span>
+          ))}
+        </div>
       </nav>
 
       {page === "notes" ? (
@@ -103,7 +121,8 @@ function App({ page = "home" }) {
                   <strong>eigi.ai</strong>
                 </a>
                 , where we make businesses AI-native. I work with the founder
-                across product, tech, and GTM.
+                across product, tech, and GTM. Tech is home; GTM is the part I’m
+                still learning.
               </p>
               <p>
                 Until September I built trading infrastructure at{" "}
@@ -116,6 +135,12 @@ function App({ page = "home" }) {
               <p>
                 I love analytical decision making, whether the call is a trading
                 strategy, a GTM bet, or what gets prioritized this week.
+              </p>
+              <p>
+                I’m AI-native about my own work too. Claude and the eigi stack
+                run most of my workflow on autopilot, so my hours go to the
+                parts that actually need a brain: judgment calls, people, and
+                deciding what’s worth doing at all.
               </p>
               <p>
                 I pick up unfamiliar stacks fast. Rust, ZK circuits, and
@@ -152,6 +177,23 @@ function App({ page = "home" }) {
                     <li key={point}>{point}</li>
                   ))}
                 </ul>
+                {exp.quote && (
+                  <figure className="quote">
+                    <blockquote>
+                      <p>“{exp.quote}”</p>
+                    </blockquote>
+                    <figcaption>{exp.company}, internship letter</figcaption>
+                    <details>
+                      <summary>read the whole letter</summary>
+                      <div className="letter">
+                        {exp.letter.map((para) => (
+                          <p key={para}>{para}</p>
+                        ))}
+                      </div>
+                    </details>
+                  </figure>
+                )}
+
               </Entry>
             ))
           )}
@@ -180,14 +222,16 @@ function App({ page = "home" }) {
 
           {panel(
             "stack",
-            <dl className="stack">
-              {skillsCategories.map((cat) => (
-                <div key={cat.title}>
-                  <dt>{cat.title.toLowerCase()}</dt>
-                  <dd>{cat.items.join(", ")}</dd>
-                </div>
-              ))}
-            </dl>
+            <table className="specs">
+              <tbody>
+                {skillsCategories.map((cat) => (
+                  <tr key={cat.title}>
+                    <th scope="row">{cat.title.toLowerCase()}</th>
+                    <td>{cat.items.join(", ")}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           )}
 
           {panel(
@@ -224,25 +268,28 @@ function App({ page = "home" }) {
           {panel(
             "contact",
             <>
-              <p>Email is best. I read everything.</p>
-              <dl className="stack">
-                {links.map((l) => (
-                  <div key={l.label}>
-                    <dt>{l.label}</dt>
-                    <dd>
-                      <a
-                        href={l.href}
-                        {...(l.href.startsWith("http") && {
-                          target: "_blank",
-                          rel: "noopener noreferrer",
-                        })}
-                      >
-                        {l.text}
-                      </a>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+              <fieldset className="box">
+                <legend>reach me</legend>
+                <p>Email is best. I read everything.</p>
+                <dl className="stack">
+                  {links.map((l) => (
+                    <div key={l.label}>
+                      <dt>{l.label}</dt>
+                      <dd>
+                        <a
+                          href={l.href}
+                          {...(l.href.startsWith("http") && {
+                            target: "_blank",
+                            rel: "noopener noreferrer",
+                          })}
+                        >
+                          {l.text}
+                        </a>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </fieldset>
               <CopyAddress address={solanaAddress} />
             </>
           )}
@@ -250,6 +297,14 @@ function App({ page = "home" }) {
       )}
 
       <footer>
+        <p className="counter">
+          visitors:{" "}
+          <span className="odometer" aria-label="you">
+            {["Y", "O", "U"].map((c) => (
+              <span key={c} aria-hidden="true">{c}</span>
+            ))}
+          </span>
+        </p>
         <p>
           © 2026 Rashmin Chaudhari. Often misspelled as <em>Rashmi Chaudhari</em>;
           no hard feelings. <a href="#top">↑ top</a>
