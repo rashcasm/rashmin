@@ -28,7 +28,12 @@
   --phosphor: #7dff6b;
   /* prose stops around 75 characters, even where the column is wider */
   --measure: 34rem;
-  --serif: Georgia, "Times New Roman", Times, serif;
+  /* IM Fell: the Fell types, cut in the 1600s, revived from scans with
+     the uneven ink left in. Pica for reading, English for headlines,
+     its small caps for labels and emphasis (Fell has no bold) */
+  --serif: "IM Fell DW Pica", Georgia, "Times New Roman", serif;
+  --fell: "IM Fell English", Georgia, serif;
+  --fell-sc: "IM Fell English SC", Georgia, serif;
   --nameplate: "UnifrakturMaguntia", Georgia, serif;
   --mono: ui-monospace, Menlo, Consolas, "Courier New", monospace;
   /* a few percent of warm noise, so the page reads as paper instead of a hex code */
@@ -56,6 +61,21 @@ h2,
 h3,
 .hook {
   text-wrap: balance;
+}
+
+/* headlines in Fell English, at its only weight */
+.hook,
+.section h2,
+.entry h3,
+.note h3 {
+  font-family: var(--fell);
+  font-weight: 400;
+}
+
+/* emphasis the way a 1600s printer did it: small capitals, not bold */
+strong {
+  font-family: var(--fell-sc);
+  font-weight: 400;
 }
 
 p,
@@ -158,8 +178,7 @@ h1 {
   padding: 3px 0 5px;
   border-top: 1px solid var(--ink);
   border-bottom: 3px double var(--ink);
-  font: 14px/1.5 var(--serif);
-  font-variant: small-caps;
+  font: 15px/1.5 var(--fell-sc);
   letter-spacing: 0.06em;
 }
 
@@ -222,8 +241,8 @@ h1 {
 .pitch::first-letter {
   float: left;
   margin: 0.06em 0.1em 0 0;
+  font-family: var(--fell);
   font-size: 3.5em;
-  font-weight: bold;
   line-height: 0.8;
 }
 
@@ -281,8 +300,7 @@ h1 {
   margin: 1.5rem 0 2rem;
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
-  font: 15px/1.25 var(--serif);
-  font-variant: small-caps;
+  font: 16px/1.25 var(--fell-sc);
   letter-spacing: 0.02em;
 }
 
@@ -308,7 +326,7 @@ h1 {
 /* Too narrow for one line: break evenly, five over four, instead of
    leaving "notes" alone on the second line. The ::before is an empty
    full-width flex item ordered between the fifth and sixth links. */
-@media (min-width: 350px) and (max-width: 610px) {
+@media (min-width: 355px) and (max-width: 640px) {
   .tabs-row::before {
     content: "";
     flex-basis: 100%;
@@ -329,7 +347,6 @@ h1 {
 
 .tabs a[aria-current="page"] {
   color: var(--ink);
-  font-weight: bold;
   text-decoration: none;
 }
 
