@@ -172,7 +172,7 @@ h1 {
 /* the strip under the nameplate: thin rule over a double one */
 .dateline {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   gap: 1rem;
   margin: 0.4rem 0 0;
   padding: 3px 0 5px;
@@ -182,55 +182,11 @@ h1 {
   letter-spacing: 0.06em;
 }
 
-.dateline .ear {
-  display: none;
-}
-
 /* ---------- the lead story ---------- */
 .hook {
-  font-size: clamp(1.85rem, 8.5vw, 2.6rem);
-  line-height: 1.08;
-  letter-spacing: -0.015em;
+  font-size: clamp(1.35rem, 5.5vw, 1.6rem);
+  line-height: 1.2;
   margin: 1.25rem 0 0.75rem;
-}
-
-/* a red pen stroke that draws itself once, then never moves again */
-.scribble {
-  position: relative;
-  white-space: nowrap;
-}
-
-.scribble svg {
-  position: absolute;
-  left: -3%;
-  bottom: -0.36em;
-  width: 106%;
-  height: 0.48em;
-  overflow: visible;
-}
-
-.scribble path {
-  fill: none;
-  stroke: var(--red);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: ink 1.1s 0.4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
-}
-
-@keyframes ink {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .scribble path {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
 }
 
 .pitch {
@@ -238,7 +194,7 @@ h1 {
 }
 
 /* drop cap on the lede */
-.pitch::first-letter {
+.dropcap {
   float: left;
   margin: 0.06em 0.1em 0 0;
   font-family: var(--fell);
@@ -633,14 +589,6 @@ details[open] summary::before {
 
   .tabs a {
     padding: 8px 4px;
-  }
-
-  .dateline {
-    justify-content: space-between;
-  }
-
-  .dateline .ear {
-    display: inline;
   }
 
   .stack > div {

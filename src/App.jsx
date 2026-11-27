@@ -69,27 +69,18 @@ function App({ page = "home" }) {
 
       <header className="masthead">
         <h1>Rashmin Chaudhari</h1>
-        {/* the strip under a newspaper's nameplate; the side "ears" drop on phones */}
+        {/* the strip under a newspaper's nameplate */}
         <p className="dateline">
-          <span className="ear">Late edition</span>
-          <span>chief of staff / quant / ai</span>
-          <span className="ear">
+          <span>Late edition</span>
+          <span>
             Price: <a href="mailto:rashmin.work@gmail.com">one email</a>
           </span>
         </p>
 
-        <p className="hook">
-          Founders hand{"\u00a0"}me the{"\u00a0"}
-          <span className="scribble">
-            messy part
-            <svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M3 6.5C48 3 118 8.5 197 4M14 11.5C66 8.5 128 12 186 9.5" pathLength="1" />
-            </svg>
-          </span>
-          .
-        </p>
+        <p className="hook">Founder’s office intern at{"\u00a0"}eigi.ai.</p>
         <p className="pitch">
-          Chief of staff intern at eigi.ai. I’ve been deep in tech so far, from
+          {/* a span, not ::first-letter, which would pull the apostrophe into the drop cap */}
+          <span className="dropcap">I</span>’ve been deep in tech so far, from
           trading systems to Rust and Solana, and now I’m learning GTM on the
           job next to the founder. Got a messy part?{" "}
           <a href="mailto:rashmin.work@gmail.com">Email{"\u00a0"}me</a>, or find me on{" "}
@@ -137,7 +128,7 @@ function App({ page = "home" }) {
             "about",
             <>
               <p>
-                I’m the chief of staff intern at{" "}
+                I’m the founder’s office intern at{" "}
                 <a href="https://eigi.ai" target="_blank" rel="noopener noreferrer">
                   <strong>eigi.ai</strong>
                 </a>

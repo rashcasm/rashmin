@@ -95,6 +95,18 @@ const sitemap = (notes, today) => {
 // After the client build, render each page to HTML and put it inside #root,
 // so crawlers that don't run JavaScript (most AI bots) still see all the text.
 // dist/index.html is the tabbed home page, dist/notes.html is /notes, and
+// Each deploy renames the stylesheet and the old file 404s, so a tab saved
+// before a deploy (phones restore these) would reload as bare HTML. The CSS is
+// small, so it goes inside each page and there is no separate file to lose.
+async function inlineCss(html) {
+  const links = [...html.matchAll(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/g)]
+  for (const [tag, href] of links) {
+    const css = await readFile(`dist${href}`, 'utf8')
+    html = html.replace(tag, () => `<style>${css}</style>`)
+  }
+  return html
+}
+
 // dist/notes/<id>.html is each note (Vercel's cleanUrls serves them without .html).
 function prerender() {
   return {
@@ -110,7 +122,7 @@ function prerender() {
       })
       try {
         const { render, notes } = await server.ssrLoadModule('/src/entry-server.jsx')
-        const template = await readFile('dist/index.html', 'utf8')
+        const template = await inlineCss(await readFile('dist/index.html', 'utf8'))
         const root = (page) => `<div id="root">${render(page)}</div>`
         const empty = '<div id="root"></div>'
         await writeFile('dist/index.html', swap(template, empty, root('home')))
