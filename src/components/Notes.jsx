@@ -37,20 +37,21 @@ export function NotesIndex() {
   );
 }
 
-// /notes/<id>: one note on its own page, so search engines and AI answers can cite it
-export function Note({ id }) {
-  const n = notes.find((x) => x.id === id);
+// /notes/<id>: one note on its own page, so search engines and AI answers can cite it.
+// App puts the title in the section heading.
+export function Note({ note: n }) {
   if (!n) return <p>No note here. <a href="/notes">See all notes</a>.</p>;
   return (
     <article className="notes note">
       <p className="meta">
         <a href="/notes">← all notes</a>
       </p>
-      <h3 className="note-title">{n.title}</h3>
       {byline(n)}
-      {n.body.map((p) => (
-        <p key={p}>{p}</p>
-      ))}
+      <div className="note-body">
+        {n.body.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
+      </div>
     </article>
   );
 }

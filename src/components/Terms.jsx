@@ -48,7 +48,8 @@ export default function Terms() {
           I disagree
         </button>
       </p>
-      {answer && <p aria-live="polite">{replies[answer]}</p>}
+      {/* always in the page, so screen readers are already listening when the reply lands */}
+      <p aria-live="polite">{answer && replies[answer]}</p>
 
       <p className="fine-print">
         * FAFO: look it up. These terms are governed by the laws of physics and

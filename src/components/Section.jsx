@@ -1,6 +1,6 @@
-export default function Section({ n, title, hidden, children }) {
+export default function Section({ name, n, title, hidden, children }) {
   return (
-    <section className="section" hidden={hidden}>
+    <section className="section" data-section={name} hidden={hidden}>
       <h2>
         <span className="num">{n}.</span>
         {title}

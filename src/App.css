@@ -1,21 +1,35 @@
 /* =========================================================
-   Plain old homepage. System fonts, link blue, one highlighter.
+   A one-page newspaper. Newsprint, ink, Georgia, one highlighter,
+   and a blackletter nameplate.
    Mobile-first: base rules are for a phone; the two min-width
    queries at the bottom widen things for tablets and desktops.
    ========================================================= */
 
 :root {
-  --paper: #fdfdf8;
-  --ink: #111;
-  --muted: #5c5c5c;
-  --link: #0000ee;
-  --visited: #551a8b;
+  --paper: #f3efe4; /* newsprint */
+  --ink: #161616;
+  --muted: #555;
+  --link: var(--ink); /* papers print links as underlined ink */
+  --visited: #3d3d3d;
   --hi: #fff27a;
   --red: #d40000;
   /* the two-tone, sunken look of a default <hr> */
   --rule-dark: #9d9d96;
   --rule-light: #fff;
+  /* 1999 form-control greys: tables, buttons, the fieldset */
+  --card: #fff;
+  --chrome: #e4e4e4;
+  --chrome-light: #f4f4f4;
+  --bevel: #c8c8c0;
+  --groove: #e2e2da;
+  /* the commit graph's night and the hit counter's phosphor */
+  --night: #1a1814;
+  --night-ink: #e9e2cf;
+  --phosphor: #7dff6b;
+  /* prose stops around 75 characters, even where the column is wider */
+  --measure: 34rem;
   --serif: Georgia, "Times New Roman", Times, serif;
+  --nameplate: "UnifrakturMaguntia", Georgia, serif;
   --mono: ui-monospace, Menlo, Consolas, "Courier New", monospace;
   /* a few percent of warm noise, so the page reads as paper instead of a hex code */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 .14 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -86,9 +100,9 @@ mark {
   color: inherit;
   background: linear-gradient(
     to right,
-    rgb(255 242 122 / 0.2),
-    rgb(255 242 122 / 0.9) 4%,
-    rgb(255 242 122 / 0.5)
+    color-mix(in srgb, var(--hi) 20%, transparent),
+    color-mix(in srgb, var(--hi) 90%, transparent) 4%,
+    color-mix(in srgb, var(--hi) 50%, transparent)
   );
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -128,24 +142,37 @@ code {
   margin: 1.75rem 0 0;
 }
 
+/* the nameplate */
 h1 {
-  font-size: clamp(2rem, 8vw, 2.75rem);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  margin: 0 0 0.75rem;
+  margin: 0;
+  font: 400 clamp(2.1rem, 10.8vw, 4.4rem)/1.05 var(--nameplate);
+  text-align: center;
 }
 
-.tagline {
-  font: 15px/1.5 var(--mono);
-  margin: 0 0 1.5rem;
+/* the strip under the nameplate: thin rule over a double one */
+.dateline {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0.4rem 0 0;
+  padding: 3px 0 5px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 3px double var(--ink);
+  font: 14px/1.5 var(--serif);
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
 }
 
-/* ---------- the pitch ---------- */
+.dateline .ear {
+  display: none;
+}
+
+/* ---------- the lead story ---------- */
 .hook {
-  font-size: clamp(1.4rem, 6vw, 1.75rem);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  margin: 1.5rem 0 0.75rem;
+  font-size: clamp(1.85rem, 8.5vw, 2.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  margin: 1.25rem 0 0.75rem;
 }
 
 /* a red pen stroke that draws itself once, then never moves again */
@@ -191,6 +218,26 @@ h1 {
   margin: 0;
 }
 
+/* drop cap on the lede */
+.pitch::first-letter {
+  float: left;
+  margin: 0.06em 0.1em 0 0;
+  font-size: 3.5em;
+  font-weight: bold;
+  line-height: 0.8;
+}
+
+.page p,
+.page li {
+  max-width: var(--measure);
+}
+
+/* the banner headline and the strip under the nameplate run the full width */
+.page .hook,
+.page .dateline {
+  max-width: none;
+}
+
 /* AimFi's letter, quoted under its work entry */
 .quote {
   position: relative;
@@ -216,7 +263,7 @@ h1 {
 .letter {
   margin: 0.5rem 0 0;
   padding: 0.75rem 1rem;
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--ink);
   font-size: 0.95em;
   font-style: italic;
@@ -231,17 +278,18 @@ h1 {
 /* ---------- tabs ---------- */
 .tabs {
   overflow: hidden; /* clips the pipe that would start each wrapped line */
-  margin: 0 0 2rem;
-  padding: 1rem 0 6px;
-  border-bottom: 1px solid var(--rule-dark);
-  box-shadow: 0 1px 0 var(--rule-light);
-  font: 14px/1.4 var(--mono);
+  margin: 1.5rem 0 2rem;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  font: 15px/1.25 var(--serif);
+  font-variant: small-caps;
+  letter-spacing: 0.02em;
 }
 
-/* thumb-sized targets on a phone */
+/* thumb-sized targets on a phone: 44px tall */
 .tabs a,
 .tabs a:visited {
-  padding: 10px 4px;
+  padding: 12px 4px;
   color: var(--link);
 }
 
@@ -249,7 +297,7 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  margin-left: -1.25em;
+  margin-left: -1em;
 }
 
 .tab {
@@ -257,9 +305,24 @@ h1 {
   align-items: center;
 }
 
+/* Too narrow for one line: break evenly, five over four, instead of
+   leaving "notes" alone on the second line. The ::before is an empty
+   full-width flex item ordered between the fifth and sixth links. */
+@media (min-width: 350px) and (max-width: 610px) {
+  .tabs-row::before {
+    content: "";
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  .tab:nth-child(n + 6) {
+    order: 2;
+  }
+}
+
 .tab::before {
   content: "|" / "";
-  width: 1.25em;
+  width: 1em;
   text-align: center;
   color: var(--rule-dark);
 }
@@ -279,9 +342,11 @@ h1 {
 /* ---------- sections ---------- */
 .section h2 {
   position: relative;
-  font-size: 1.4rem;
-  line-height: 1.2;
+  font-size: 1.5rem;
+  line-height: 1.15;
   margin: 0 0 1.25rem;
+  padding-top: 0.45rem;
+  border-top: 3px solid var(--ink);
 }
 
 .section h2 .num {
@@ -354,7 +419,7 @@ h1 {
   vertical-align: 2px;
   font: bold 10px/1.6 var(--mono);
   letter-spacing: 0.05em;
-  color: #fff;
+  color: var(--card);
   background: var(--red);
   transform: rotate(-4deg);
 }
@@ -403,15 +468,15 @@ details[open] summary::before {
 .specs {
   width: 100%;
   margin: 0 0 1.5rem;
-  border: 1px outset #c8c8c0;
+  border: 1px outset var(--bevel);
   border-spacing: 2px;
-  background: #fff;
+  background: var(--card);
 }
 
 .specs th,
 .specs td {
   padding: 6px 8px;
-  border: 1px inset #c8c8c0;
+  border: 1px inset var(--bevel);
   vertical-align: top;
   text-align: left;
 }
@@ -419,14 +484,14 @@ details[open] summary::before {
 .specs th {
   width: 36%;
   font: bold 12px/1.6 var(--mono);
-  background: #e4e4e4;
+  background: var(--chrome);
 }
 
 /* contact: a plain fieldset, legend and all */
 .box {
   margin: 0 0 1.5rem;
   padding: 0.5rem 1rem 0.25rem;
-  border: 2px groove #e2e2da;
+  border: 2px groove var(--groove);
 }
 
 .box legend {
@@ -464,16 +529,26 @@ details[open] summary::before {
     radial-gradient(ellipse at 50% 35%, transparent 30%, rgb(8 8 6 / 0.55) 100%),
     linear-gradient(rgb(14 13 10 / 0.58), rgb(14 13 10 / 0.86)),
     url("/money.webp") center 40% / cover,
-    #1a1814;
+    var(--night);
   border: 1px solid var(--ink);
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
-  color: #e9e2cf;
+  color: var(--night-ink);
   font-family: var(--mono);
 }
 
 /* ---------- misc ---------- */
 .addr {
   overflow-wrap: anywhere;
+}
+
+/* read by screen readers, not shown */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .text-btn {
@@ -515,12 +590,12 @@ details[open] summary::before {
   gap: 2px;
 }
 
-.odometer span {
+.odometer > [aria-hidden] {
   width: 1.5em;
   padding: 2px 0;
   border-radius: 2px;
-  background: #111;
-  color: #7dff6b;
+  background: var(--ink);
+  color: var(--phosphor);
   font: bold 12px/1.2 var(--mono);
   text-align: center;
 }
@@ -540,7 +615,15 @@ details[open] summary::before {
   }
 
   .tabs a {
-    padding: 6px 4px;
+    padding: 8px 4px;
+  }
+
+  .dateline {
+    justify-content: space-between;
+  }
+
+  .dateline .ear {
+    display: inline;
   }
 
   .stack > div {
@@ -559,7 +642,7 @@ details[open] summary::before {
   .section h2 .num {
     position: absolute;
     right: 100%;
-    top: 0.35em;
+    top: 0.8em;
     margin-right: 0.9rem;
   }
 
@@ -627,8 +710,8 @@ details[open] summary::before {
   padding: 6px 16px;
   font: 14px var(--mono);
   color: var(--ink);
-  background: #e4e4e4;
-  border: 2px outset #f4f4f4;
+  background: var(--chrome);
+  border: 2px outset var(--chrome-light);
   cursor: pointer;
 }
 
@@ -660,4 +743,30 @@ details[open] summary::before {
 
 .notes .meta {
   margin: 0.2rem 0 0.75rem;
+}
+
+/* ---------- newspaper columns on wide screens ---------- */
+@media (min-width: 801px) {
+  [data-section="about"],
+  .note-body {
+    columns: 2;
+    column-gap: 2rem;
+    column-rule: 1px solid var(--rule-dark);
+  }
+
+  /* the heading, the aside and the commit graph run across both columns */
+  [data-section="about"] > :is(h2, .aside, .label, .calendar) {
+    column-span: all;
+  }
+
+  [data-section="about"] p,
+  .note-body p {
+    max-width: none;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  .note-body p:first-child {
+    margin-top: 0;
+  }
 }

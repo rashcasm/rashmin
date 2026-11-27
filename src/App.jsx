@@ -7,6 +7,7 @@ import Terms from "./components/Terms";
 import { NotesIndex, Note } from "./components/Notes";
 import {
   experiences,
+  notes,
   projects,
   skillsCategories,
   achievements,
@@ -53,10 +54,11 @@ function App({ page = "home" }) {
   // the prerendered HTML is built with "about"; the real hash takes over after hydration
   const tab = useSyncExternalStore(onHashChange, readTab, () => "about");
   const hydrated = useHydrated();
+  const note = page.startsWith("notes/") && notes.find((n) => `notes/${n.id}` === page);
 
   // every tab is rendered so the content is in the HTML for crawlers; inactive ones are hidden
   const panel = (id, children) => (
-    <Section key={id} n={ids.indexOf(id) + 1} title={tabs.find(([t]) => t === id)[1]} hidden={tab !== id}>
+    <Section key={id} name={id} n={ids.indexOf(id) + 1} title={tabs.find(([t]) => t === id)[1]} hidden={tab !== id}>
       {children}
     </Section>
   );
@@ -67,8 +69,13 @@ function App({ page = "home" }) {
 
       <header className="masthead">
         <h1>Rashmin Chaudhari</h1>
-        <p className="tagline">
-          chief of staff / quant infra / ai
+        {/* the strip under a newspaper's nameplate; the side "ears" drop on phones */}
+        <p className="dateline">
+          <span className="ear">Late edition</span>
+          <span>chief of staff / quant / ai</span>
+          <span className="ear">
+            Price: <a href="mailto:rashmin.work@gmail.com">one email</a>
+          </span>
         </p>
 
         <p className="hook">
@@ -119,8 +126,9 @@ function App({ page = "home" }) {
 
       {page.startsWith("notes") ? (
         <main>
-          <Section n={tabs.length + 1} title="notes">
-            {page === "notes" ? <NotesIndex /> : <Note id={page.slice("notes/".length)} />}
+          {/* on a note's own page the note's title is the section heading */}
+          <Section name={note ? "note" : "notes"} n={tabs.length + 1} title={note ? note.title : "notes"}>
+            {page === "notes" ? <NotesIndex /> : <Note note={note} />}
           </Section>
         </main>
       ) : (
@@ -312,7 +320,8 @@ function App({ page = "home" }) {
       <footer>
         <p className="counter">
           visitors:{" "}
-          <span className="odometer" aria-label="you">
+          <span className="odometer">
+            <span className="visually-hidden">you</span>
             {["Y", "O", "U"].map((c) => (
               <span key={c} aria-hidden="true">{c}</span>
             ))}
