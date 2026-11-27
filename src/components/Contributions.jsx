@@ -1,7 +1,8 @@
 import { GitHubCalendar } from "react-github-calendar";
 
-// empty cell -> classic link blue
-const ramp = ["#ececec", "#c4c4f4", "#8a8aee", "#4545e8", "#0000ee"];
+// GitHub's own dark-mode greens. Empty days are a faint see-through square,
+// so the cash photo behind the calendar shows between the commits.
+const ramp = ["rgb(255 255 255 / 0.08)", "#0e4429", "#006d32", "#26a641", "#39d353"];
 
 export default function Contributions() {
   return (
@@ -12,7 +13,7 @@ export default function Contributions() {
         blockMargin={2}
         blockRadius={0}
         fontSize={12}
-        colorScheme="light"
+        colorScheme="dark"
         theme={{ light: ramp, dark: ramp }}
         showColorLegend={false}
       />

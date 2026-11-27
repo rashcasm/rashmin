@@ -84,7 +84,19 @@ function App({ page = "home" }) {
           Chief of staff intern at eigi.ai. I’ve been deep in tech so far, from
           trading systems to Rust and Solana, and now I’m learning GTM on the
           job next to the founder. Got a messy part?{" "}
-          <a href="mailto:rashmin.work@gmail.com">Email me</a>.
+          <a href="mailto:rashmin.work@gmail.com">Email{"\u00a0"}me</a>, or find me on{" "}
+          <a
+            href="https://www.linkedin.com/in/rashminchaudhari"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>{" "}
+          and{" "}
+          <a href="https://x.com/rashcasm" target="_blank" rel="noopener noreferrer">
+            X
+          </a>
+          .
         </p>
       </header>
 

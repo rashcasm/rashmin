@@ -455,11 +455,19 @@ details[open] summary::before {
 
 /* ---------- github calendar ---------- */
 .calendar {
-  min-height: 229px; /* reserve space while the lazy chunk loads */
+  min-height: 164px; /* the calendar's real height, reserved while the lazy chunk loads */
   overflow-x: auto;
   padding: 12px;
-  background: #fff;
+  /* the cash in low light: a dark wash, a vignette, darkest at the bottom
+     where the total sits */
+  background:
+    radial-gradient(ellipse at 50% 35%, transparent 30%, rgb(8 8 6 / 0.55) 100%),
+    linear-gradient(rgb(14 13 10 / 0.58), rgb(14 13 10 / 0.86)),
+    url("/money.webp") center 40% / cover,
+    #1a1814;
   border: 1px solid var(--ink);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  color: #e9e2cf;
   font-family: var(--mono);
 }
 
@@ -482,7 +490,7 @@ details[open] summary::before {
   background: var(--hi);
 }
 
-footer {
+.page > footer {
   margin-top: 3rem;
   padding-top: 1rem;
   border-top: 1px solid var(--rule-dark);
@@ -491,7 +499,7 @@ footer {
   color: var(--muted);
 }
 
-footer p {
+.page > footer p {
   margin: 0 0 0.5rem;
 }
 
