@@ -95,6 +95,10 @@ function App({ page = "home" }) {
           <a href="https://x.com/rashcasm" target="_blank" rel="noopener noreferrer">
             X
           </a>
+          . I write on{" "}
+          <a href="https://rashcasm.substack.com" target="_blank" rel="noopener noreferrer">
+            Substack
+          </a>
           .
         </p>
       </header>

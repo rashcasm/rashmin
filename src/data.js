@@ -282,6 +282,7 @@ export const links = [
   { label: "github", text: "rashcasm", href: "https://github.com/rashcasm" },
   { label: "linkedin", text: "rashminchaudhari", href: "https://www.linkedin.com/in/rashminchaudhari" },
   { label: "twitter", text: "@rashcasm", href: "https://twitter.com/rashcasm" },
+  { label: "substack", text: "rashcasm.substack.com", href: "https://rashcasm.substack.com" },
   { label: "telegram", text: "@minminhehe", href: "https://t.me/minminhehe" },
 ];
 

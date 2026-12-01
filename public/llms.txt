@@ -84,6 +84,7 @@ Python, SQL, Rust, C++, TypeScript, JavaScript, pandas, NumPy, backtesting, Fast
 
 - Website: https://www.rashmin.tech
 - Notes: https://www.rashmin.tech/notes
+- Substack (I write here): https://rashcasm.substack.com
 - eigi.ai: https://eigi.ai
 - GitHub: https://github.com/rashcasm
 - LinkedIn: https://www.linkedin.com/in/rashminchaudhari
