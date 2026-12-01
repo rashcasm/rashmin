@@ -77,7 +77,7 @@ function App({ page = "home" }) {
           </span>
         </p>
 
-        <p className="hook">Founder’s office intern at{"\u00a0"}eigi.ai.</p>
+        <p className="hook">Growth Intern at{"\u00a0"}eigi.ai.</p>
         <p className="pitch">
           {/* a span, not ::first-letter, which would pull the apostrophe into the drop cap */}
           <span className="dropcap">I</span>’ve been deep in tech so far, from
@@ -132,13 +132,11 @@ function App({ page = "home" }) {
             "about",
             <>
               <p>
-                I’m the founder’s office intern at{" "}
+                I’m a Growth Intern at{" "}
                 <a href="https://eigi.ai" target="_blank" rel="noopener noreferrer">
                   <strong>eigi.ai</strong>
                 </a>
-                , where we make businesses AI-native. I work with the founder
-                across product, tech, and GTM. Tech is home; GTM is the part I’m
-                still learning.
+                {" "}(from Dec 2026), where we make businesses AI-native. I was Chief of Staff Intern there (Aug–Nov 2026), working with the founder across product, tech, and GTM. Tech is home; growth is what I’m leaning into now.
               </p>
               <p>
                 Until September I built trading infrastructure at{" "}
