@@ -735,3 +735,39 @@ details[open] summary::before {
     margin-top: 0;
   }
 }
+
+/* stack tab: pixel map of where my work has been */
+.stack-map {
+  margin: 0 0 1.5rem;
+}
+
+.stack-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.map-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+
+.map-key i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 0.35rem;
+  vertical-align: -1px;
+}
+
+.k-now { background: var(--ink); }
+.k-shipped { background: #cdc8ba; }
+.k-exploring { background: repeating-linear-gradient(45deg, var(--ink) 0 1px, transparent 1px 3px); }
+.k-live { background: var(--red); border-radius: 50%; }
+.k-start { border: 2px solid var(--ink); border-radius: 50%; }
