@@ -4,7 +4,6 @@ import Entry from "./components/Entry";
 import CopyAddress from "./components/CopyAddress";
 import StatusBar from "./components/StatusBar";
 import Terms from "./components/Terms";
-import StackMap from "./components/StackMap";
 import { NotesIndex, Note } from "./components/Notes";
 import {
   experiences,
@@ -237,8 +236,6 @@ function App({ page = "home" }) {
 
           {panel(
             "stack",
-            <>
-            <StackMap />
             <table className="specs">
               <tbody>
                 {skillsCategories.map((cat) => (
@@ -249,7 +246,6 @@ function App({ page = "home" }) {
                 ))}
               </tbody>
             </table>
-            </>
           )}
 
           {panel(

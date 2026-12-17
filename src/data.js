@@ -74,41 +74,6 @@ export const skillsCategories = [
   },
 ];
 
-// The pixel map on the stack tab. Each letter is one square of a region; "." is empty.
-// Redraw a region by editing its letters.
-export const stackMap = {
-  grid: [
-    "..........................",
-    "..AAAA..............RRR...",
-    ".AAAAAAA..........RRRRRR..",
-    ".AAAAAAAA........RRRRRRRR.",
-    "..AAAAAAA.......RRRRRRRRR.",
-    "...AAAAA.GGG....RRRRRRRR..",
-    ".......GGGGGGG...RRRRRR...",
-    "......GGGGGGGGGG..........",
-    ".....GGGGGGGGGGG..........",
-    ".....GGGGGGGGGGGG.........",
-    "......GGGGGGGGGG..........",
-    ".......GGGGGGGG...........",
-    "..MMMM...GGGG......FFFF...",
-    ".MMMMMMM..........FFFFFF..",
-    "MMMMMMMMM........FFFFFFFF.",
-    ".MMMMMMMM........FFFFFFFF.",
-    "..MMMMMM..........FFFFFF..",
-    "..........................",
-  ],
-  // kind: "now" (most of my time), "shipped", or "exploring"
-  regions: {
-    G: { label: "GTM / growth", kind: "now" },
-    R: { label: "Rust / Solana", kind: "shipped" },
-    M: { label: "MERN", kind: "shipped" },
-    F: { label: "Frontend", kind: "shipped" },
-    A: { label: "AI agents", kind: "exploring" },
-  },
-  start: [1, 13], // [column, row] of the "where I started" ring
-  live: [11, 6], // [column, row] of the red dot
-};
-
 export const achievements = [
   {
     title: "Copyright: QuantLabs",
