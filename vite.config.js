@@ -11,7 +11,7 @@ const swap = (html, from, to) => {
   return html.replace(from, to)
 }
 
-const HOME_TITLE = 'Rashmin Chaudhari · Chief of Staff, eigi.ai'
+const HOME_TITLE = 'Rashmin Chaudhari · Growth and product, ex-eigi.ai'
 const ME = { '@type': 'Person', name: 'Rashmin Chaudhari', url: `${SITE}/` }
 
 // a search-snippet-sized description: the first paragraph, cut at a word near 155 characters

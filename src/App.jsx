@@ -77,11 +77,11 @@ function App({ page = "home" }) {
           </span>
         </p>
 
-        <p className="hook">Growth Intern at{"\u00a0"}eigi.ai.</p>
+        <p className="hook">Previously Chief of Staff and Growth at{"\u00a0"}eigi.ai.</p>
         <p className="pitch">
           {/* a span, not ::first-letter, which would pull the apostrophe into the drop cap */}
           <span className="dropcap">I</span>’ve been deep in tech so far, from
-          trading systems to Rust and Solana, and now I’m learning GTM on the
+          trading systems to Rust and Solana, and at eigi I learned GTM on the
           job next to the founder. Got a messy part?{" "}
           <a href="mailto:rashmin.work@gmail.com">Email{"\u00a0"}me</a>, or find me on{" "}
           <a
@@ -132,11 +132,11 @@ function App({ page = "home" }) {
             "about",
             <>
               <p>
-                I’m a Growth Intern at{" "}
+                I spent Aug–Dec 2026 at{" "}
                 <a href="https://eigi.ai" target="_blank" rel="noopener noreferrer">
                   <strong>eigi.ai</strong>
                 </a>
-                {" "}(from Dec 2026), where we make businesses AI-native. I was Chief of Staff Intern there (Aug–Nov 2026), working with the founder across product, tech, and GTM. Tech is home; growth is what I’m leaning into now.
+                , which makes businesses AI-native: first as Chief of Staff Intern (Aug–Nov), working with the founder across product, tech, and GTM, then as Growth Intern (Dec). Tech is home; growth is what I’m leaning into now.
               </p>
               <p>
                 Until September I built trading infrastructure at{" "}
@@ -151,7 +151,7 @@ function App({ page = "home" }) {
                 strategy, a GTM bet, or what gets prioritized this week.
               </p>
               <p>
-                I’m AI-native about my own work too. Claude and the eigi stack
+                I’m AI-native about my own work too. Claude and a stack of agents
                 run most of my workflow on autopilot, so my hours go to the
                 parts that actually need a brain: judgment calls, people, and
                 deciding what’s worth doing at all.

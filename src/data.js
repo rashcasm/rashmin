@@ -1,14 +1,13 @@
 export const experiences = [
   {
-    role: "Growth Intern",
+    role: "Chief of Staff Intern → Growth Intern",
     company: "eigi.ai",
-    isNew: true,
-    duration: "Dec 2026 – Present",
+    duration: "Aug – Dec 2026",
     location: "Remote (India)",
     link: "https://eigi.ai",
-    summary: "eigi makes businesses AI-native. I work directly with the founder on growth (previously Chief of Staff Intern, Aug–Nov 2026).",
+    summary: "eigi makes businesses AI-native. I worked directly with the founder: Chief of Staff Intern (Aug–Nov 2026), then Growth Intern (Dec 2026).",
     details: [
-      "Growth at eigi.ai from Dec 2026; previously Chief of Staff Intern (Aug–Nov 2026) working across product, tech, and GTM.",
+      "Chief of Staff Intern (Aug–Nov 2026) working across product, tech, and GTM; then Growth Intern (Dec 2026).",
       "As Chief of Staff Intern: led product for a finance learning app (investment banking and private equity) for a US client.",
       "As Chief of Staff Intern: led product with a team of forward-deployed engineers on the automation layer of a US-based supply chain company, covering customer support and operations.",
       "Made technical calls and scoped integrations (Meta, GCP, Anthropic) with the engineering team.",
